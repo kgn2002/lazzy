@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View User</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        center {
+            display: flex;
+            justify-content: center;
+        }
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden; /* Ensures rounded corners apply to the table */
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <table>
+            <tr>
+                <th>USER ID</th>
+                <th>USER NAME</th>
+                <th>USER EMAIL</th>
+                <th>USER CONTACT</th>
+                <th>ACTIONS</th>
+            </tr>
+            <tbody>
+                    {% for us in userdata %}
+                <tr>
+                    <td>{{us.uid}}</td>
+                    <td>{{us.uname}}</td>
+                    <td>{{us.uemail}}</td>
+                    <td>{{us.ucont}}</td>
+                    <td><span>EDIT</span>|<span>DELETE</span></td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+    </center>
+</body>
+</html>
