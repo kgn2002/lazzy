@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, redirect, render
 from . models import User
 # Create your views here.
 
@@ -21,3 +21,21 @@ def insertuser(request):
 def viewuser(request):
     user=User.objects.all()
     return render(request,"viewuser.html",{'userdata':user})
+
+def deleteuser(request, id):
+    us=User.objects.filter(uid=id)
+    us.delete()
+    return redirect('/viewuser')
+
+def update_user(request, id):
+    user=get_object_or_404(User,uid=id)
+    if request.method=="POST":
+        user.uname=request.POST.get("full_name")
+        user.uemail=request.POST.get("email_address")
+        user.ucont=request.POST.get("contact")
+        user.save()
+        return redirect('/viewuser')
+    return render(request, "edituser.html",{"user":user})
+
+def home(request):
+    return render(request,"home.html")
